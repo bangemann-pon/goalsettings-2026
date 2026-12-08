@@ -111,7 +111,10 @@
             <p class="text-sm text-slate-600 mt-4">Output below is recorded, not adjusted for available hours. Leave, reduced hours and unequal reporting periods affect totals; lower output does not imply lower performance. Resolution dates do not necessarily show when the work was done.</p>
         </section>
         <div class="border-b border-slate-200 flex overflow-x-auto hide-scrollbar">
-            <button onclick="switchTab('overview')" class="tab-btn px-4 py-3 border-b-2 border-brand-500 text-brand-600 font-semibold whitespace-nowrap flex items-center gap-2" id="btn-overview">
+            <button onclick="switchTab('glance')" class="tab-btn px-4 py-3 border-b-2 border-brand-500 text-brand-600 font-semibold whitespace-nowrap flex items-center gap-2" id="btn-glance">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> At a Glance
+            </button>
+            <button onclick="switchTab('overview')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium whitespace-nowrap flex items-center gap-2" id="btn-overview">
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Total View
             </button>
             <button onclick="switchTab('q3q4')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium whitespace-nowrap flex items-center gap-2" id="btn-q3q4">
@@ -128,8 +131,95 @@
             </button>
         </div>
 
+        <!-- TAB: At a Glance (manager summary) -->
+        <div id="tab-glance" class="tab-content active mt-6">
+            <section class="bg-slate-900 text-white rounded-xl p-6 md:p-8 mb-6">
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-100">KPI 2026</p>
+                <h2 class="text-2xl font-bold mt-1">Mature your development-skills on both frontend and backend</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5 text-sm">
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <p class="text-xs font-semibold uppercase text-slate-300 mb-1">Objective</p>
+                        <p class="text-slate-100 leading-relaxed">Grow in your development skills by learning every day from colleagues, practical effort and good use of AI. Specifically for backend reduce "Senior Developer" dependencies by handling end-to-end data requirements.</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <p class="text-xs font-semibold uppercase text-slate-300 mb-1">Key results</p>
+                        <p class="text-slate-100 leading-relaxed">Grow in Velocity for front-end stories and successfully resolve 7+ mixed-stack tickets on my own without relying on heavy assistance from Senior Developers by EOY.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">KR 1 · Front-end velocity</p>
+                        <span class="badge bg-emerald-50 text-emerald-700" id="g-kr1-badge">–</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-3">Avg SP per front-end story</p>
+                    <div class="flex items-baseline gap-2 mt-1"><span class="text-xl text-slate-400" id="g-fe-a">–</span><span class="text-slate-300">→</span><span class="text-3xl font-bold text-slate-800" id="g-fe-b">–</span></div>
+                    <p class="text-xs text-slate-500 mt-2">Front-end stories = Jira stories without the Backend label.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Complexity</p>
+                        <span class="badge bg-emerald-50 text-emerald-700" id="g-cx-badge">–</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-3">Share of tickets ≥ 3 SP</p>
+                    <div class="flex items-baseline gap-2 mt-1"><span class="text-xl text-slate-400" id="g-cx-a">–</span><span class="text-slate-300">→</span><span class="text-3xl font-bold text-slate-800" id="g-cx-b">–</span></div>
+                    <p class="text-xs text-slate-500 mt-2">1-SP tickets: <span id="g-one-a">–</span> → <span id="g-one-b">–</span> · bugs: <span id="g-bug-a">–</span> → <span id="g-bug-b">–</span> of all tickets.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">KR 2 · Mixed-stack</p>
+                        <span class="badge bg-emerald-50 text-emerald-700">Goal 7+ reached</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-3">Backend / mixed-stack tickets resolved in 2026</p>
+                    <div class="flex items-baseline gap-2 mt-1"><span class="text-3xl font-bold text-slate-800" id="g-bk">–</span><span class="text-slate-400">/ 7</span></div>
+                    <div class="mt-3 h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-brand-500 rounded-full" style="width:100%"></div></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-6">
+                <div class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="font-bold text-slate-800">Before vs. after</h3>
+                    <p class="text-xs text-slate-500 mt-1"><strong>Before:</strong> Q4 2025 + Q1 2026 (Oct 1 – Mar 31). <strong>After:</strong> Q2 – Q4 2026 (Apr 1 – Dec 8). Resolved stories, bugs and tasks; sub-tasks excluded.</p>
+                    <table class="w-full text-sm mt-4">
+                        <thead><tr class="text-xs uppercase text-slate-400 border-b border-slate-200"><th class="text-left py-2 font-semibold">Metric</th><th class="text-right py-2 font-semibold">Before</th><th class="text-right py-2 font-semibold">After</th><th class="text-right py-2 font-semibold">Change</th></tr></thead>
+                        <tbody class="divide-y divide-slate-100" id="g-compare"></tbody>
+                    </table>
+                    <p class="text-xs text-slate-500 mt-4">Per-ticket metrics don't depend on hours worked. The "after" period includes August parental leave and 24h/week Sep – Nov, yet total story points still went up.</p>
+                </div>
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="font-bold text-slate-800">Ticket size mix</h3>
+                    <p class="text-xs text-slate-500 mt-1">Share of tickets per story-point size</p>
+                    <div class="h-64 mt-3"><canvas id="glanceMixChart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+                <div class="flex justify-between items-start flex-wrap gap-2">
+                    <div>
+                        <h3 class="font-bold text-slate-800">Resolved backend / mixed-stack tickets (2026)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Jira "Backend" label, plus MIXB2C-5781 (Personio feed) and MIXB2C-5800 (Category redesign) tagged manually. Click a ticket to open it in Jira.</p>
+                    </div>
+                    <button onclick="switchTab('backend')" class="text-xs font-semibold text-brand-600 hover:underline">Details →</button>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-4" id="g-backend"></div>
+            </div>
+
+            <div class="bg-slate-100 rounded-xl border border-slate-200 p-5 text-sm">
+                <h3 class="font-bold text-slate-700 mb-2 flex items-center gap-2"><i data-lucide="link" class="w-4 h-4"></i> Sources</h3>
+                <ul class="space-y-1 text-slate-600">
+                    <li>Jira: <a class="text-blue-600 hover:underline" target="_blank" id="g-src-jira" href="#">resolved MIXB2C tickets assigned to Marvin since Oct 2025</a> (pulled via the Jira API on <span id="g-asof">–</span>)</li>
+                    <li>Jira: <a class="text-blue-600 hover:underline" target="_blank" id="g-src-backend" href="#">2026 backend / mixed-stack tickets</a></li>
+                    <li>Goals: <a class="text-blue-600 hover:underline" target="_blank" href="https://docs.google.com/spreadsheets/d/1PaGC3AnqkiG7-PxJ4WngqMBHYt4YUKjgYdOOcah_Cuw/edit?gid=0#gid=0">Personal &amp; Team Goals 2026 sheet</a></li>
+                    <li>Sprint notes: <a class="text-blue-600 hover:underline" target="_blank" href="https://docs.google.com/document/d/1MTtKetFgghJFeLozr6csjvs1l9lT-8VY5K7TwZtFdYQ/edit?tab=t.fe8klqz3zql8">Sprint planning document</a></li>
+                    <li>Full detail: the other tabs on this page</li>
+                </ul>
+            </div>
+        </div>
+
         <!-- TAB: Overview -->
-        <div id="tab-overview" class="tab-content active mt-6">
+        <div id="tab-overview" class="tab-content mt-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col">
                     <div class="flex justify-between items-start mb-4">
@@ -646,6 +736,65 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             const set = (id, v) => { document.getElementById(id).textContent = v; };
+
+            // ---- At a Glance ----
+            const isBefore = t => t.date >= '2025-10-01' && t.date < '2026-04-01';
+            const isAfter = t => t.date >= '2026-04-01';
+            const before = work.filter(isBefore), after = work.filter(isAfter);
+            const feStory = t => t.type === 'S' && !t.backend;
+            const share = (l, f) => l.length ? 100 * l.filter(f).length / l.length : 0;
+            const sum = l => l.reduce((a, t) => a + t.sp, 0);
+            const avg = l => l.length ? sum(l) / l.length : 0;
+            const g = {
+                feA: avg(before.filter(feStory)), feB: avg(after.filter(feStory)),
+                avgA: avg(before), avgB: avg(after),
+                cxA: share(before, t => t.sp >= 3), cxB: share(after, t => t.sp >= 3),
+                oneA: share(before, t => t.sp === 1), oneB: share(after, t => t.sp === 1),
+                bugA: share(before, t => t.type === 'B'), bugB: share(after, t => t.type === 'B')
+            };
+            const p0 = v => `${Math.round(v)}%`;
+            set('g-fe-a', fmt(g.feA, 2)); set('g-fe-b', fmt(g.feB, 2));
+            set('g-kr1-badge', `+${pct(g.feB, g.feA)}%`);
+            set('g-cx-a', p0(g.cxA)); set('g-cx-b', p0(g.cxB));
+            set('g-cx-badge', `+${Math.round(g.cxB) - Math.round(g.cxA)} pts`);
+            set('g-one-a', p0(g.oneA)); set('g-one-b', p0(g.oneB));
+            set('g-bug-a', p0(g.bugA)); set('g-bug-b', p0(g.bugB));
+            set('g-asof', new Date(DATA_AS_OF).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
+
+            const cmpRow = (label, a, b, f, delta) => `<tr><td class="py-2 text-slate-700">${label}</td><td class="py-2 text-right text-slate-500">${f(a)}</td><td class="py-2 text-right font-semibold text-slate-800">${f(b)}</td><td class="py-2 text-right text-xs font-semibold ${delta.startsWith('-') ? 'text-slate-500' : 'text-emerald-600'}">${delta}</td></tr>`;
+            const rel = (a, b) => `${b >= a ? '+' : ''}${pct(b, a)}%`;
+            const ptsD = (a, b) => `${b >= a ? '+' : ''}${Math.round(b) - Math.round(a)} pts`;
+            document.getElementById('g-compare').innerHTML = [
+                cmpRow('Avg SP per front-end story', g.feA, g.feB, v => fmt(v, 2), rel(g.feA, g.feB)),
+                cmpRow('Avg SP per ticket (all)', g.avgA, g.avgB, v => fmt(v, 2), rel(g.avgA, g.avgB)),
+                cmpRow('Complex tickets (≥ 3 SP)', g.cxA, g.cxB, p0, ptsD(g.cxA, g.cxB)),
+                cmpRow('Small tickets (1 SP)', g.oneA, g.oneB, p0, ptsD(g.oneA, g.oneB)),
+                cmpRow('Bugs share', g.bugA, g.bugB, p0, ptsD(g.bugA, g.bugB)),
+                cmpRow('Largest ticket', Math.max(...before.map(t => t.sp)), Math.max(...after.map(t => t.sp)), v => `${v} SP`, ''),
+                cmpRow('Tickets / story points', [before.length, sum(before)], [after.length, sum(after)], v => `${v[0]} / ${v[1]} SP`, ''),
+                cmpRow('Backend / mixed-stack tickets', before.filter(t => t.backend).length, after.filter(t => t.backend).length, v => v, '')
+            ].join('');
+
+            const mixSizes = [1, 2, 3, 5, 8];
+            const mixShare = (l, sz) => Math.round(share(l, t => sz === 8 ? t.sp >= 8 : t.sp === sz));
+            new Chart(document.getElementById('glanceMixChart'), {
+                type: 'bar',
+                data: {
+                    labels: mixSizes.map(sz => sz === 8 ? '8+ SP' : `${sz} SP`),
+                    datasets: [
+                        { label: "Q4 '25 + Q1 '26", data: mixSizes.map(sz => mixShare(before, sz)), backgroundColor: '#cbd5e1', borderRadius: 4 },
+                        { label: "Q2 – Q4 '26", data: mixSizes.map(sz => mixShare(after, sz)), backgroundColor: '#14b8a6', borderRadius: 4 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => `${v}%` }, grid: { color: '#f1f5f9' } } }, plugins: { legend: legend.legend, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.raw}%` } } } }
+            });
+
+            const bk2026 = work.filter(t => t.date.startsWith('2026') && t.backend);
+            set('g-bk', bk2026.length);
+            document.getElementById('g-backend').innerHTML = bk2026.map(t => `<a href="${JIRA}${t.n}" target="_blank" title="${t.summary} · ${t.sp} SP · resolved ${t.date}" class="group inline-flex items-center gap-2 bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-100 rounded-lg px-3 py-2 text-xs"><span class="font-semibold text-blue-600 group-hover:underline">MIXB2C-${t.n}</span><span class="text-slate-600 max-w-[14rem] truncate">${t.summary}</span><span class="text-slate-400">${MONTH_NAMES[+t.month.slice(5) - 1]}</span></a>`).join('');
+            const jql = q => 'https://pon-bike.atlassian.net/issues/?jql=' + encodeURIComponent(q);
+            document.getElementById('g-src-jira').href = jql('project = MIXB2C AND assignee = "Marvin Bangemann" AND resolved >= "2025-10-01" ORDER BY resolved ASC');
+            document.getElementById('g-src-backend').href = jql(`project = MIXB2C AND key in (${bk2026.map(t => 'MIXB2C-' + t.n).join(', ')}) ORDER BY resolved ASC`);
 
             // ---- Total view ----
             const y2026 = work.filter(t => t.date.startsWith('2026'));
