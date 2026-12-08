@@ -157,7 +157,7 @@
                     <p class="text-sm text-slate-600 mt-3">Frontend Story SP / calendar week · 2025 → 2026 YTD</p>
                     <div class="flex items-baseline gap-2 mt-1"><span class="text-xl text-slate-400" id="g-fe-a">–</span><span class="text-slate-300">→</span><span class="text-3xl font-bold text-slate-800" id="g-fe-b">–</span></div>
                     <p class="text-xs text-slate-600 mt-2">Jira Stories with the Frontend label, including dual Frontend/Backend labels. Bugs, tasks and sub-tasks excluded.</p>
-                    <p class="text-xs text-slate-600 mt-2">Recorded point throughput only, not cycle time or hours-adjusted performance. No Jan–Sep 2025 tickets match this snapshot; these rates cannot establish year-on-year velocity growth.</p>
+                    <p class="text-xs text-slate-600 mt-2">Recorded point throughput only, not cycle time or hours-adjusted performance. 2025 covers Oct – Dec only (no Jan – Sep tickets in this snapshot), so 2025 rates use those 13 weeks.</p>
                 </div>
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                     <div class="flex items-center justify-between">
@@ -184,8 +184,8 @@
             <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-6">
                 <div class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                     <h3 class="font-bold text-slate-800">2025 vs. 2026 year to date</h3>
-                    <p class="text-xs text-slate-600 mt-1"><strong>2025:</strong> Jan 1 – Dec 31 (365 days / 52.14 calendar weeks). <strong>2026 YTD:</strong> Jan 1 – Dec 8 (342 days / 48.86 weeks). Non-overlapping windows; 2026 and Q4 are incomplete.</p>
-                    <p class="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3"><strong>Coverage limit:</strong> a full-year 2025 Jira refresh returned no matching tickets before October. This is a current-assignee snapshot, not a complete work-history baseline. Rates account for elapsed calendar time only; they do not make incomplete coverage or unequal availability comparable.</p>
+                    <p class="text-xs text-slate-600 mt-1"><strong>2025:</strong> Oct 1 – Dec 31, the only months with Jira data (92 days / 13.14 calendar weeks). <strong>2026 YTD:</strong> Jan 1 – Dec 8 (342 days / 48.86 weeks). Non-overlapping windows; 2026 and Q4 are incomplete.</p>
+                    <p class="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3"><strong>Coverage limit:</strong> a full-year 2025 Jira refresh returned no matching tickets before October. This is a current-assignee snapshot, not a complete work-history baseline. 2025 rates therefore use only the Oct – Dec weeks. Rates account for elapsed calendar time only; they do not make incomplete coverage or unequal availability comparable.</p>
                     <div class="flex flex-wrap gap-3 mt-3 text-xs">
                         <a id="g-src-fe-before" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">2025 frontend Story sources ↗</a>
                         <a id="g-src-fe-after" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">2026 YTD frontend Story sources ↗</a>
@@ -787,7 +787,7 @@
             const set = (id, v) => { document.getElementById(id).textContent = v; };
 
             // ---- At a Glance ----
-            const before = glancePeriod('2025-01-01', '2025-12-31');
+            const before = glancePeriod('2025-10-01', '2025-12-31');
             const after = glancePeriod('2026-01-01', DATA_AS_OF);
             const share = (list, predicate) => list.length ? 100 * list.filter(predicate).length / list.length : null;
             const percent = value => value === null ? 'Not available' : `${value.toFixed(1)}%`;

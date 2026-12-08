@@ -22,18 +22,18 @@ const { glanceStats, glancePeriod, glanceSource, work } = runInNewContext(
     `${script}\n({ glanceStats, glancePeriod, glanceSource, work });`,
     context
 );
-const before = glancePeriod('2025-01-01', '2025-12-31');
+const before = glancePeriod('2025-10-01', '2025-12-31');
 const after = glancePeriod('2026-01-01', '2026-12-08');
 
 test('non-overlapping year cohorts match independently refreshed Jira figures', () => {
     assert.deepEqual([before.all.cohort.length, before.all.estimated.length, before.all.sp], [26, 26, 40]);
     assert.deepEqual([after.all.cohort.length, after.all.estimated.length, after.all.sp], [88, 84, 172]);
-    assert.equal(before.all.weeks, 365 / 7);
+    assert.equal(before.all.weeks, 92 / 7);
     assert.equal(after.all.weeks, 342 / 7);
     const keys = new Set(before.all.cohort.map(t => t.n));
     assert.ok(after.all.cohort.every(t => !keys.has(t.n)));
     assert.ok(before.all.cohort.every(t => t.date >= '2025-10-01'));
-    assert.equal(before.all.spPerWeek.toFixed(2), '0.77');
+    assert.equal(before.all.spPerWeek.toFixed(2), '3.04');
     assert.equal(after.all.spPerWeek.toFixed(2), '3.52');
 });
 
@@ -43,7 +43,7 @@ test('frontend evidence requires the label and Story type, includes dual-label S
     assert.ok(!before.frontend.cohort.some(t => t.n === '5223')); // Story without Frontend label.
     assert.ok(!before.frontend.cohort.some(t => t.n === '5215')); // Frontend Bug.
     assert.ok(after.frontend.cohort.some(t => t.n === '5507')); // Dual-label Story.
-    assert.equal(before.frontend.spPerWeek.toFixed(2), '0.42');
+    assert.equal(before.frontend.spPerWeek.toFixed(2), '1.67');
     assert.equal(after.frontend.spPerWeek.toFixed(2), '2.80');
     assert.equal(before.frontend.avg.toFixed(2), '2.20');
     assert.equal(after.frontend.avg.toFixed(2), '2.49');
@@ -85,7 +85,7 @@ test('backend pools reconcile by year without unsupported 5800 or legacy data mu
 
 test('single existing summary renders year values and exact cohort source links', () => {
     initialize();
-    assert.equal(elements.get('g-fe-a').textContent, '0.42');
+    assert.equal(elements.get('g-fe-a').textContent, '1.67');
     assert.equal(elements.get('g-fe-b').textContent, '2.80');
     assert.equal(elements.get('g-bk').textContent, 16);
     assert.equal(elements.get('kpi-progress-label').textContent, '16 backend contributions resolved in 2026 (goal 7+)');

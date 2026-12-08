@@ -3,7 +3,7 @@ Dashboard about Goalsettings 2026 and how they were achieved
 
 ## At a Glance: yearly evidence
 
-The existing default At a Glance tab compares **2025** (Jan 1–Dec 31) with
+The existing default At a Glance tab compares **2025** (Oct 1–Dec 31, the only months with Jira data) with
 **2026 YTD** (Jan 1–Dec 8), without overlapping windows. All five original tabs,
 their data, and the existing deployment workflow are unchanged.
 
@@ -17,10 +17,10 @@ not proof of velocity growth. Live source fields may change.
 | Metric | 2025 | 2026 YTD |
 | --- | ---: | ---: |
 | All-work tickets / estimated SP | 26 / 40 | 88 / 172 |
-| All-work SP / calendar week | 0.77 | 3.52 |
+| All-work SP / calendar week | 3.04 | 3.52 |
 | Frontend-labelled Stories / SP | 10 / 22 | 55 / 137 |
-| Frontend Story SP / calendar week | 0.42 | 2.80 |
-| Frontend Stories / calendar week | 0.19 | 1.13 |
+| Frontend Story SP / calendar week | 1.67 | 2.80 |
+| Frontend Stories / calendar week | 0.76 | 1.13 |
 | Average SP / estimated frontend Story | 2.20 | 2.49 |
 | Frontend estimated Stories ≥3 SP | 5/10 (50%) | 22/55 (40%) |
 | Backend contribution review pool | 1 | 16 |
@@ -34,7 +34,7 @@ a blanket complexity-growth conclusion.
 In At a Glance, missing estimates are excluded from average/share denominators,
 not treated as zero; genuine zero estimates remain included. All-work estimate
 coverage is 26/26 and 84/88. SP/calendar week divides by inclusive calendar days
-over seven (365/7 and 342/7), not only months containing tickets.
+over seven: 92/7 for 2025 (Oct 1–Dec 31, the covered period) and 342/7 for 2026 YTD.
 
 The 2026 backend review pool is 15 Backend-labelled tickets plus MIXB2C-5781
 (Personio XML integration), not 16 independently completed mixed-stack tickets.
