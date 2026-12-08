@@ -69,7 +69,7 @@
                     <p class="text-slate-500 font-medium flex items-center gap-2 mt-1">
                         <i data-lucide="code-2" class="w-4 h-4"></i> Senior Frontend Engineer | Mix B2C Team
                     </p>
-                    <p class="text-xs font-semibold text-brand-600 mt-1 bg-brand-50 inline-block px-2 py-0.5 rounded">Snapshot: Q3 Update (Mid-July 2026)</p>
+                    <p class="text-xs font-semibold text-brand-600 mt-1 bg-brand-50 inline-block px-2 py-0.5 rounded">Jira API data · 8 Dec 2026 (Q4 to date)</p>
                     <div class="mt-2 flex flex-wrap gap-2 text-xs">
                         <span class="bg-slate-100 text-slate-600 px-2 py-1 rounded border border-slate-200 flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> Avg Sprint Avail: ~88-96h</span>
                         <span class="bg-slate-100 text-slate-600 px-2 py-1 rounded border border-slate-200 flex items-center gap-1"><i data-lucide="target" class="w-3 h-3"></i> Expected Velocity: 14-18 SP</span>
@@ -86,7 +86,7 @@
                 <div class="mt-2 bg-brand-500 h-1.5 w-full rounded-full overflow-hidden">
                     <div class="bg-brand-600 h-full w-full"></div>
                 </div>
-                <p class="text-xs text-right mt-1 font-semibold text-brand-600">Q3 Update: Exceeded (10/7 Tickets)</p>
+                <p class="text-xs text-right mt-1 font-semibold text-brand-600" id="kpi-progress-label">Exceeded</p>
             </div>
         </div>
     </header>
@@ -95,7 +95,10 @@
     <div class="max-w-6xl mx-auto px-4 md:px-8 mt-8">
         <div class="border-b border-slate-200 flex overflow-x-auto hide-scrollbar">
             <button onclick="switchTab('overview')" class="tab-btn px-4 py-3 border-b-2 border-brand-500 text-brand-600 font-semibold whitespace-nowrap flex items-center gap-2" id="btn-overview">
-                <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Total View
+            </button>
+            <button onclick="switchTab('q3q4')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium whitespace-nowrap flex items-center gap-2" id="btn-q3q4">
+                <i data-lucide="git-compare" class="w-4 h-4"></i> Q3 → Q4
             </button>
             <button onclick="switchTab('velocity')" class="tab-btn px-4 py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium whitespace-nowrap flex items-center gap-2" id="btn-velocity">
                 <i data-lucide="trending-up" class="w-4 h-4"></i> Velocity & Complexity
@@ -114,27 +117,38 @@
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col">
                     <div class="flex justify-between items-start mb-4">
                         <div class="p-2 bg-blue-50 text-blue-600 rounded-lg"><i data-lucide="layers" class="w-6 h-6"></i></div>
-                        <span class="text-xs font-bold text-slate-400 uppercase">YTD 2026</span>
+                        <span class="text-xs font-bold text-slate-400 uppercase">2026 YTD</span>
                     </div>
-                    <h3 class="text-3xl font-bold text-slate-800">134 SP</h3>
-                    <p class="text-sm text-slate-500 mt-1">Total Story Points Resolved (incl. July)</p>
+                    <h3 class="text-3xl font-bold text-slate-800"><span id="tot-sp">–</span> SP</h3>
+                    <p class="text-sm text-slate-500 mt-1">Story points resolved across <span id="tot-tickets">–</span> tickets (Jan 1 – Dec 8)</p>
                 </div>
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col">
                     <div class="flex justify-between items-start mb-4">
                         <div class="p-2 bg-purple-50 text-purple-600 rounded-lg"><i data-lucide="git-merge" class="w-6 h-6"></i></div>
                         <span class="text-xs font-bold text-slate-400 uppercase">Backend</span>
                     </div>
-                    <h3 class="text-3xl font-bold text-slate-800">10</h3>
-                    <p class="text-sm text-slate-500 mt-1">Mixed-stack tickets solved (Goal: 7+)</p>
+                    <h3 class="text-3xl font-bold text-slate-800" id="tot-backend">–</h3>
+                    <p class="text-sm text-slate-500 mt-1">Mixed-stack tickets solved in 2026 (Goal: 7+)</p>
                 </div>
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col">
                     <div class="flex justify-between items-start mb-4">
                         <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg"><i data-lucide="activity" class="w-6 h-6"></i></div>
-                        <span class="text-xs font-bold text-emerald-500 flex items-center"><i data-lucide="arrow-up-right" class="w-4 h-4 mr-1"></i> 61% increase</span>
+                        <span class="text-xs font-bold text-emerald-500 flex items-center"><i data-lucide="arrow-up-right" class="w-4 h-4 mr-1"></i> <span id="tot-avg-delta">–</span></span>
                     </div>
-                    <h3 class="text-3xl font-bold text-slate-800">2.48</h3>
-                    <p class="text-sm text-slate-500 mt-1">Avg SP per Ticket (Q2 vs Q4)</p>
+                    <h3 class="text-3xl font-bold text-slate-800" id="tot-avg">–</h3>
+                    <p class="text-sm text-slate-500 mt-1">Avg SP per ticket since Q2 2026 (vs Q4 2025 baseline)</p>
                 </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 mb-8">
+                <div class="flex justify-between items-start flex-wrap gap-2 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Total view: monthly output 2026</h2>
+                        <p class="text-sm text-slate-500 mt-1">Resolved tickets assigned to Marvin (stories, bugs, tasks; sub-tasks excluded). Source: Jira API, project MIXB2C.</p>
+                    </div>
+                    <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2 py-1 rounded border border-slate-200">December = to date</span>
+                </div>
+                <div class="h-72"><canvas id="totalMonthlyChart"></canvas></div>
             </div>
 
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8">
@@ -155,14 +169,14 @@
                                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"></i>
                                 <div>
                                     <p class="text-sm font-medium text-slate-800">Resolve 7+ mixed-stack tickets independently</p>
-                                    <p class="text-xs text-slate-500 mt-1">Currently at 10 tickets spanning GraphQL, Nuxt Endpoints, and DB manipulation. (Note: These figures are up-to-date as of the Mid-July 2026 snapshot).</p>
+                                    <p class="text-xs text-slate-500 mt-1"><span id="kr-backend">–</span> mixed-stack tickets in 2026 spanning GraphQL, Nuxt endpoints, DB manipulation, Node.js upgrades and integrations (Jira "Backend" label, as of 8 Dec 2026).</p>
                                 </div>
                             </li>
                             <li class="flex items-start gap-3">
                                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"></i>
                                 <div>
                                     <p class="text-sm font-medium text-slate-800">Grow in velocity for front-end stories</p>
-                                    <p class="text-xs text-slate-500 mt-1">Velocity increased drastically in Q2. Shifted from 1 SP bugs to complex 5-8 SP components.</p>
+                                    <p class="text-xs text-slate-500 mt-1">Avg SP per ticket rose from 1.54 (Q4 2025) to <span id="kr-avg">–</span> since Q2 2026, and the share of complex (≥3 SP) tickets stayed at 33–42% through Q3 and Q4. Shift from 1 SP bugs to 3–5 SP features.</p>
                                 </div>
                             </li>
                         </ul>
@@ -180,6 +194,38 @@
             </div>
         </div>
 
+        <!-- TAB: Q3 -> Q4 -->
+        <div id="tab-q3q4" class="tab-content mt-6">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-800">Q3 → Q4 2026</h2>
+                    <p class="text-sm text-slate-500 mt-1">Q3: Jul 1 – Sep 30 (13 weeks) vs Q4 to date: Oct 1 – Dec 8 (<span id="q4-weeks">–</span> weeks). Per-week pace normalises the shorter Q4.</p>
+                </div>
+                <span class="text-xs font-semibold bg-amber-50 text-amber-700 px-2 py-1 rounded border border-amber-200 flex items-center gap-1"><i data-lucide="calendar-clock" class="w-3 h-3"></i> Q4 still running</span>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6" id="q3q4-cards"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="font-bold text-slate-800 mb-4">Monthly output Jul – Dec</h3>
+                    <div class="h-64"><canvas id="q3q4MonthlyChart"></canvas></div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="font-bold text-slate-800 mb-4">Ticket size mix (story points)</h3>
+                    <div class="h-64"><canvas id="q3q4MixChart"></canvas></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 border-b border-slate-200 bg-slate-50 font-bold text-slate-800">Q3 tickets</div>
+                    <div class="overflow-x-auto"><table class="w-full text-left text-sm"><tbody class="divide-y divide-slate-100" id="q3-list"></tbody></table></div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 border-b border-slate-200 bg-slate-50 font-bold text-slate-800">Q4 tickets (to date)</div>
+                    <div class="overflow-x-auto"><table class="w-full text-left text-sm"><tbody class="divide-y divide-slate-100" id="q4-list"></tbody></table></div>
+                </div>
+            </div>
+        </div>
+
         <!-- TAB: Velocity -->
         <div id="tab-velocity" class="tab-content mt-6">
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 mb-6">
@@ -187,7 +233,7 @@
                     <div class="w-full lg:w-1/3">
                         <h2 class="text-xl font-bold text-slate-800 mb-2">Shift in Complexity</h2>
                         <p class="text-sm text-slate-600 mb-6">
-                            Since Q4 2025, there has been a massive transition from handling small 1-SP bug fixes to managing complex, multi-layered features (3 to 8 SP tickets).
+                            Since Q4 2025, the work shifted from small 1-SP bug fixes to complex, multi-layered features (3 to 8 SP tickets), and the shift held through Q3 and Q4 2026.
                         </p>
                         <ul class="space-y-4">
                             <li class="bg-slate-50 p-4 rounded border border-slate-100">
@@ -196,9 +242,9 @@
                                 <p class="text-xs text-slate-500 mt-1">Mostly 1 SP tasks (17 tickets)</p>
                             </li>
                             <li class="bg-brand-50 p-4 rounded border border-brand-100">
-                                <p class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-1">Q2 2026</p>
-                                <p class="text-lg font-semibold text-brand-800">33% <span class="text-sm font-normal text-brand-600">Complex Tickets</span></p>
-                                <p class="text-xs text-brand-600 mt-1">Huge increase in 3, 5, and 8 SP tasks</p>
+                                <p class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-1">Q2 – Q4 2026</p>
+                                <p class="text-lg font-semibold text-brand-800"><span id="vel-complex">–</span> <span class="text-sm font-normal text-brand-600">Complex Tickets</span></p>
+                                <p class="text-xs text-brand-600 mt-1">3, 5 and 8 SP tasks are now the norm</p>
                             </li>
                         </ul>
                     </div>
@@ -222,12 +268,10 @@
                 <div class="p-6 border-b border-slate-200 bg-slate-50 flex justify-between items-center flex-wrap gap-4">
                     <div>
                         <h2 class="text-xl font-bold text-slate-800">Backend Contributions</h2>
-                        <p class="text-sm text-slate-500 mt-1">End-to-end data handling without senior developer dependency.</p>
+                        <p class="text-sm text-slate-500 mt-1">End-to-end data handling without senior developer dependency. Tickets with the Jira "Backend" label, plus 2 manually tagged (Personio feed, Category redesign).</p>
                     </div>
                     <div class="flex gap-2">
-                        <span class="badge badge-graphql">GraphQL (2)</span>
-                        <span class="badge badge-nuxt">Nuxt Server (3)</span>
-                        <span class="badge badge-magento">Magento Config (2)</span>
+                        <span class="badge badge-data" id="backend-count">–</span>
                     </div>
                 </div>
                 <div class="overflow-x-auto">
@@ -240,118 +284,7 @@
                                 <th class="p-4 font-semibold w-24">Resolved</th>
                             </tr>
                         </thead>
-                        <tbody class="text-sm divide-y divide-slate-100">
-                            <!-- Ticket 1 -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 align-top">
-                                    <a href="https://pon-bike.atlassian.net/browse/MIXB2C-5403" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                        MIXB2C-5403 <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                </td>
-                                <td class="p-4 align-top"><span class="badge badge-magento">Magento admin config</span></td>
-                                <td class="p-4 text-slate-600">Configured Magento storefront security settings with new Google ReCaptcha V2 invisible keys for Focus and Kalkhoff storeviews. Scoped strictly to login/registration.</td>
-                                <td class="p-4 text-slate-500">Feb</td>
-                            </tr>
-                            <!-- Ticket 2 -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 align-top">
-                                    <a href="https://pon-bike.atlassian.net/browse/MIXB2C-5507" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                        MIXB2C-5507 <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                </td>
-                                <td class="p-4 align-top"><span class="badge badge-graphql">GraphQL schema extension</span></td>
-                                <td class="p-4 text-slate-600">Extended the Magento GraphQL cart query to expose product delivery estimates (`delivery_time`) to checkout. Resolved translation path discrepancies.</td>
-                                <td class="p-4 text-slate-500">Mar</td>
-                            </tr>
-                            <!-- Ticket 3 -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 align-top">
-                                    <a href="https://pon-bike.atlassian.net/browse/MIXB2C-5404" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                        MIXB2C-5404 <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                </td>
-                                <td class="p-4 align-top"><span class="badge badge-nuxt">Nuxt server endpoint</span></td>
-                                <td class="p-4 text-slate-600">Created a Nuxt server API endpoint to proxy GraphQL mutations to Magento with ReCaptcha token verification. Restricted verification to high-risk mutations.</td>
-                                <td class="p-4 text-slate-500">Mar</td>
-                            </tr>
-                            <!-- Ticket 4 -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 align-top">
-                                    <a href="https://pon-bike.atlassian.net/browse/MIXB2C-5521" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                        MIXB2C-5521 <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                </td>
-                                <td class="p-4 align-top"><span class="badge badge-magento">Magento admin config</span></td>
-                                <td class="p-4 text-slate-600">Exposed base "from" price for configurable products with country-specific currency formatting. Resolved OpenGraph/Structured data errors on PDPs.</td>
-                                <td class="p-4 text-slate-500">Mar</td>
-                            </tr>
-                            <!-- Ticket 5 -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 align-top">
-                                    <a href="https://pon-bike.atlassian.net/browse/MIXB2C-5638" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                        MIXB2C-5638 <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                </td>
-                                <td class="p-4 align-top"><span class="badge badge-graphql">GraphQL schema extension</span></td>
-                                <td class="p-4 text-slate-600">Extended endpoint to expose `extra_fee` for recycling. Integrated across all cart-related GraphQL queries to prevent data loss on cart updates.</td>
-                                <td class="p-4 text-slate-500">Mar</td>
-                            </tr>
-                            <!-- Ticket 6 -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 align-top">
-                                    <a href="https://pon-bike.atlassian.net/browse/MIXB2C-5631" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                        MIXB2C-5631 <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                </td>
-                                <td class="p-4 align-top"><span class="badge badge-sql">SQL / DB Manipulation</span></td>
-                                <td class="p-4 text-slate-600">Executed SQL queries with `REGEXP_REPLACE` on `cms_page` table to remove Spotify iframes. Used Storyblok API to scan for remaining references.</td>
-                                <td class="p-4 text-slate-500">Apr</td>
-                            </tr>
-                             <!-- Ticket 7 -->
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 align-top">
-                                    <a href="https://pon-bike.atlassian.net/browse/MIXB2C-5520" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                        MIXB2C-5520 <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                </td>
-                                <td class="p-4 align-top"><span class="badge badge-data">Template logic (.phtml)</span></td>
-                                <td class="p-4 text-slate-600">Cleaned templates, removing conflicting inline HTML microdata. Mapped Magento attributes into structured JSON-LD (Product & Organization).</td>
-                                <td class="p-4 text-slate-500">Apr</td>
-                            </tr>
-                            <!-- Ticket 8 -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 align-top">
-                                    <a href="https://pon-bike.atlassian.net/browse/MIXB2C-5697" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                        MIXB2C-5697 <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                </td>
-                                <td class="p-4 align-top"><span class="badge badge-magento">Static file serving</span></td>
-                                <td class="p-4 text-slate-600">Created global attribute (`ipmc_comm_avg_bike_weight`) using DI Import Mapping. Established combination formula and assigned to attribute set.</td>
-                                <td class="p-4 text-slate-500">May</td>
-                            </tr>
-                            <!-- Ticket 9 -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 align-top">
-                                    <a href="https://pon-bike.atlassian.net/browse/MIXB2C-5781" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                        MIXB2C-5781 <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                </td>
-                                <td class="p-4 align-top"><span class="badge badge-nuxt">Nuxt server endpoint</span></td>
-                                <td class="p-4 text-slate-600">Developed `personioService` to fetch/parse external Personio XML job feed. Implemented filtering logic to correctly categorize jobs by brand.</td>
-                                <td class="p-4 text-slate-500">July</td>
-                            </tr>
-                            <!-- Ticket 10 -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 align-top">
-                                    <a href="https://pon-bike.atlassian.net/browse/MIXB2C-5800" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                        MIXB2C-5800 <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                </td>
-                                <td class="p-4 align-top"><span class="badge badge-nuxt">Nuxt server endpoint</span></td>
-                                <td class="p-4 text-slate-600">Handled backend proxy caching and rate-limiting for the new features slider, reducing direct load on Magento and improving front-end performance.</td>
-                                <td class="p-4 text-slate-500">July</td>
-                            </tr>
-                        </tbody>
+                        <tbody class="text-sm divide-y divide-slate-100" id="backend-list"></tbody>
                     </table>
                 </div>
             </div>
@@ -437,96 +370,347 @@
             activeBtn.classList.add('border-brand-500', 'text-brand-600');
         }
 
-        // Initialize Charts on load
+        // Ticket data: Jira REST API, project MIXB2C, resolved tickets assigned to Marvin Bangemann
+        // [key number, resolved date, type (S=Story, B=Bug, T=Task, ST=Dev Sub-task), story points, Jira "Backend" label, summary]
+        const TICKETS = [
+        ["5177", "2025-10-08", "S", 3.0, 0, "Checkout - mobile view"],
+        ["5215", "2025-10-09", "B", 1.0, 0, "Checkout - merge conflict?"],
+        ["5223", "2025-10-23", "S", 2.0, 0, "PDP: Lease a bike calculator link text is no longer displayed"],
+        ["5240", "2025-11-03", "B", 1.0, 0, "POP: The color filter isn't working properly."],
+        ["5255", "2025-11-03", "B", 2.0, 1, "P2 > Bikefinder - more bikes"],
+        ["5185", "2025-11-03", "S", 3.0, 0, "NeueDIN replacement + global font style guidelines"],
+        ["5270", "2025-11-11", "S", 1.0, 0, "Product slider adjustments"],
+        ["5232", "2025-11-13", "B", 1.0, 0, "Checkout - multiple payment methods can be selected"],
+        ["5301", "2025-11-13", "B", 1.0, 0, "Checkout summary image is blurry"],
+        ["5245", "2025-11-18", "B", 1.0, 0, "Missing h-tag styling on dealer search page"],
+        ["5277", "2025-11-19", "B", 1.0, 0, "Main menu > family bike image in USP"],
+        ["5278", "2025-11-19", "B", 1.0, 0, "Security Info PDP mobile not shown correctly"],
+        ["5282", "2025-11-19", "B", 1.0, 0, "PDP GEO table mobile"],
+        ["5317", "2025-11-19", "B", 1.0, 0, "P2 > PDP - zoom image"],
+        ["5286", "2025-11-20", "B", 1.0, 0, "Break in footer bottom navigation"],
+        ["5110", "2025-11-20", "S", 1.0, 0, "Eliminate Heroic font from static POP and PDP Blocks"],
+        ["5248", "2025-11-24", "S", 2.0, 0, "NeueDIN replacement + global font styleguidelines - Test & GoLive"],
+        ["5348", "2025-11-24", "ST", 0, 0, "Implement Changes for Focus on DEV/UAT"],
+        ["5349", "2025-11-27", "ST", 0, 0, "Test Changes for Focus ON DEV/UAT"],
+        ["5309", "2025-12-01", "B", 1.0, 0, "Checkout - lease a bike payment method"],
+        ["5336", "2025-12-04", "B", 1.0, 0, "PDP: Logic of image display when Front Carrier is selected"],
+        ["5335", "2025-12-04", "S", 2.0, 0, "PDP: Logic behind option ‘'coaster brake'"],
+        ["5305", "2025-12-04", "B", 1.0, 0, "Facebook error in console"],
+        ["5247", "2025-12-10", "S", 3.0, 0, "Adjustments Checkout and Mails - Tax"],
+        ["5310", "2025-12-10", "B", 1.0, 0, "Checkout - Paypal throws error"],
+        ["5343", "2025-12-10", "S", 3.0, 0, "Design - Frontend find events"],
+        ["4731", "2025-12-15", "S", 3.0, 0, "Implementing a v2 recaptcha fallback or revert to Recaptcha v2"],
+        ["5346", "2025-12-15", "S", 1.0, 0, "NeueDIN replacement - Go-live"],
+        ["5393", "2026-01-05", "B", 1.0, 0, "PDP Vue configurator errors"],
+        ["5420", "2026-01-22", "B", 1.0, 0, "Guest checkout error - cart doesn't exist"],
+        ["5378", "2026-01-22", "S", 1.0, 0, "Update 503 error page"],
+        ["5352", "2026-01-22", "S", 3.0, 1, "Leasing and Finance on PDP"],
+        ["5426", "2026-01-22", "B", 1.0, 0, "P3 > Guest checkout - lease options"],
+        ["5444", "2026-01-22", "B", 1.0, 0, "Geometry table - overlay"],
+        ["5437", "2026-01-22", "B", 1.0, 0, "Strange behavior on country select - header not sticky "],
+        ["5371", "2026-01-22", "S", 1.0, 0, "Header menu - show/hide"],
+        ["5341", "2026-01-26", "S", 3.0, 0, "Frontend - find events"],
+        ["5460", "2026-01-26", "ST", 0, 0, "PDP - image disclaimer shown in bike images instead of underneath"],
+        ["5457", "2026-01-26", "ST", 0, 0, "Embeded forms are shown underneath the footer"],
+        ["5461", "2026-01-26", "ST", 0, 0, "Line break in header Menu"],
+        ["5458", "2026-02-02", "ST", 0, 0, "Footer - configure cookie not working"],
+        ["5442", "2026-02-04", "B", 1.0, 0, "Storyblok: publish navigation missing when changing content elements"],
+        ["5472", "2026-02-04", "T", 0, 0, "Hide Event Id field in Hubspot Form"],
+        ["5408", "2026-02-04", "S", 1.0, 0, "Neue DIN - go live"],
+        ["5403", "2026-02-09", "S", 3.0, 1, "Change ReCaptcha V3 to V2 invisible"],
+        ["5428", "2026-02-13", "S", 1.0, 0, "Privacy policy - Cookiebot content block missing"],
+        ["5469", "2026-02-13", "B", 1.0, 0, "Adjustments Checkout - Tax 2.0 "],
+        ["5467", "2026-02-13", "S", 1.0, 0, "Dealer Search Button on PDP for de_CH and de_LU is missing"],
+        ["5468", "2026-02-13", "S", 1.0, 0, "PDP: ‘Which dealer has the bike’ button — adjust text size in other languages"],
+        ["5474", "2026-02-16", "B", 1.0, 0, "PDP - Spacing is 'wild'"],
+        ["5439", "2026-02-27", "B", 1.0, 0, "Spacing safety instruction link"],
+        ["5511", "2026-03-02", "S", 2.0, 0, "Event search / registration"],
+        ["5507", "2026-03-02", "S", 2.0, 1, "Add expected delivery date to basket"],
+        ["5523", "2026-03-02", "S", 2.0, 0, "SB element - show upcoming events"],
+        ["5492", "2026-03-05", "B", 1.0, 0, "360 degree images turning in wrong direction"],
+        ["5491", "2026-03-09", "S", 1.0, 0, "Checkout - customer registration"],
+        ["5585", "2026-03-09", "S", 1.0, 0, "Events overview - design improvements"],
+        ["5604", "2026-03-09", "ST", 0, 0, "RT: Implement ReCaptcha v2 - checkout"],
+        ["5603", "2026-03-09", "ST", 0, 0, "RT: Implement ReCaptcha v2 - checkout"],
+        ["5404", "2026-03-09", "S", 3.0, 1, "Implement ReCaptcha v2 - checkout"],
+        ["5597", "2026-03-09", "ST", 0, 0, "RT: Checkout - customer registration"],
+        ["5594", "2026-03-16", "ST", 0, 0, "RT: Audit H1 Tags"],
+        ["5595", "2026-03-16", "ST", 0, 0, "RT: Audit H1 Tags"],
+        ["5519", "2026-03-16", "S", 2.0, 0, "Audit H1 Tags"],
+        ["5381", "2026-03-16", "S", 5.0, 0, "Remove slope and Red from buttons"],
+        ["5534", "2026-03-19", "B", 1.0, 0, "PDP Mobile - setup guide tab"],
+        ["5610", "2026-03-19", "S", 1.0, 0, "H1 - dealerfinder  / download area"],
+        ["5612", "2026-03-19", "ST", 0, 0, "RT: Audit OpenGraph Tags for PDPs"],
+        ["5643", "2026-03-23", "B", 1.0, 0, "PDP scrolling - strange glitch"],
+        ["5517", "2026-03-30", "S", 1.0, 1, "Implement security.txt"],
+        ["5633", "2026-03-30", "ST", 0, 0, "RT: Implement security.txt"],
+        ["5522", "2026-03-30", "S", 1.0, 0, "Implement MCP Placeholder"],
+        ["5613", "2026-03-30", "ST", 0, 0, "RT: Audit OpenGraph Tags for PDPs"],
+        ["5634", "2026-03-30", "ST", 0, 0, "RT: Implement MCP Placeholder"],
+        ["5635", "2026-03-30", "ST", 0, 0, "RT: Implement security.txt"],
+        ["5632", "2026-03-30", "ST", 0, 0, "RT: Implement MCP Placeholder"],
+        ["5521", "2026-03-30", "S", 2.0, 1, "Audit OpenGraph Tags for PDPs"],
+        ["5638", "2026-03-30", "S", 2.0, 1, "Show recycling fee in the basket / checkout"],
+        ["5655", "2026-04-13", "ST", 0, 0, "RT: Implement JSON-LD (Product & Organization)"],
+        ["5656", "2026-04-13", "ST", 0, 0, "RT: Implement JSON-LD (Product & Organization)"],
+        ["5584", "2026-04-14", "S", 1.0, 0, "SB - remove Dutch language"],
+        ["5631", "2026-04-20", "S", 2.0, 1, "Remove  Spotify playlist elements"],
+        ["5520", "2026-04-20", "S", 5.0, 1, "Implement JSON-LD (Product & Organization)"],
+        ["5645", "2026-04-20", "S", 2.0, 0, "Youtube overlay"],
+        ["5699", "2026-04-20", "S", 1.0, 0, "The Polish Storyblok pages cannot be accessed"],
+        ["5697", "2026-05-07", "B", 2.0, 1, "Update frontend data mapping to use new weight attribute"],
+        ["5743", "2026-05-08", "B", 1.0, 0, "Kalkhoff Bike test events - GEO issues"],
+        ["5752", "2026-05-08", "B", 1.0, 0, "Event finder 'no events' message looks off"],
+        ["5672", "2026-05-08", "B", 1.0, 0, "PDP - scroll to top button strange scroll behaviour"],
+        ["5722", "2026-05-08", "B", 1.0, 0, "Quote slider - missing dots"],
+        ["5717", "2026-05-08", "B", 1.0, 0, "PDP mobile Bidex modal behind menu"],
+        ["5726", "2026-05-08", "B", 1.0, 0, "P2 > SB hide language function not working"],
+        ["5725", "2026-05-11", "ST", 0, 0, "HTML Tags in Specification table not rendered correctly"],
+        ["5590", "2026-05-26", "S", 1.0, 0, "Rovo - code review based on acceptance criteria"],
+        ["5728", "2026-06-01", "S", 5.0, 0, "Global | Step Indicator Bar Component"],
+        ["5730", "2026-06-01", "S", 3.0, 0, "Segment | Hero (Part 1) - Structure, Schema & Responsive Media"],
+        ["5731", "2026-06-01", "S", 5.0, 0, "Segment | Hero (Part 2) - GSAP Zoom Intro & Scrollytelling Logic"],
+        ["5732", "2026-06-01", "S", 3.0, 0, "Segment | Hero (Part 3) - Scroll Navigation & Theming"],
+        ["5733", "2026-06-01", "S", 2.0, 0, "Segment | Hero (Part 4) - Accessibility Controls"],
+        ["5808", "2026-06-08", "B", 0, 0, "P2 > Test event registration QR code - CTA link in-correct"],
+        ["5822", "2026-06-16", "T", 1.0, 0, "Build up segment pages"],
+        ["5781", "2026-06-22", "S", 5.0, 0, "Integrate Personio XML feed"],
+        ["5839", "2026-06-22", "ST", 0, 0, "RT: Integrate Personio XML feed"],
+        ["5840", "2026-06-22", "ST", 0, 0, "RT: Integrate Personio XML feed"],
+        ["5773", "2026-06-22", "S", 3.0, 0, "Footer menu re-design"],
+        ["5774", "2026-06-22", "S", 1.0, 0, "Footer menu - dark mode"],
+        ["5765", "2026-06-23", "S", 8.0, 0, "Level | Selector (Part 1) - Structure, Schema & Layering"],
+        ["5856", "2026-07-01", "ST", 0, 0, "Prepare Footer for Navigation Redesign Release"],
+        ["5848", "2026-07-13", "S", 3.0, 1, "SB preview / dev - cache"],
+        ["5908", "2026-07-13", "ST", 0, 0, "RT: SB preview / dev - cache"],
+        ["5909", "2026-07-13", "ST", 0, 0, "RT: SB preview / dev - cache"],
+        ["5800", "2026-07-13", "S", 3.0, 0, "Category redesign - Testing"],
+        ["5849", "2026-07-14", "S", 3.0, 0, "Job overview - Personio integration"],
+        ["5870", "2026-07-14", "ST", 0, 0, "RT: Job overview - Personio integration"],
+        ["5871", "2026-07-14", "ST", 0, 0, "RT: Job overview - Personio integration"],
+        ["5887", "2026-07-14", "S", 3.0, 0, "SB Feature slider"],
+        ["5886", "2026-07-15", "S", 8.0, 0, "Dealer finder - mockups"],
+        ["5917", "2026-07-20", "ST", 0, 0, "RT: OG images missing after Bynder migration"],
+        ["5919", "2026-07-20", "ST", 0, 0, "RT: OG images missing after Bynder migration"],
+        ["5915", "2026-07-22", "B", 0, 0, "Homepage - on load page shift"],
+        ["5895", "2026-07-23", "B", 2.0, 1, "OG images missing after Bynder migration"],
+        ["5916", "2026-07-23", "ST", 0, 0, "RT: OG images missing after Bynder migration"],
+        ["5918", "2026-07-23", "ST", 0, 0, "RT: OG images missing after Bynder migration"],
+        ["5891", "2026-07-23", "ST", 1.0, 0, "Kalkhoff - Download area order of folders"],
+        ["5902", "2026-07-28", "T", 1.0, 0, "Verify if MD for agents is enabled for both brands"],
+        ["6039", "2026-09-07", "S", 0, 0, "Slider element - FONT spacing"],
+        ["6009", "2026-09-24", "S", 2.0, 0, "FOCUS Design System - finalize"],
+        ["6011", "2026-09-28", "B", 1.0, 0, "POP - product card swatch alignment"],
+        ["6085", "2026-09-28", "ST", 0, 0, "RT: Compliance EU warranty & garan labels"],
+        ["6071", "2026-09-28", "S", 1.0, 0, "Compliance EU warranty & garan labels"],
+        ["6084", "2026-09-28", "ST", 0, 0, "RT: Compliance EU warranty & garan labels"],
+        ["6010", "2026-10-12", "S", 3.0, 0, "Dealerfinder - redesign"],
+        ["6113", "2026-10-12", "S", 1.0, 0, "Update Product Feature Element"],
+        ["6083", "2026-10-12", "S", 1.0, 0, "Desktop version of Product feature element out of place"],
+        ["6082", "2026-10-13", "S", 3.0, 0, "Neocom replacement - product advisor - frontend"],
+        ["5991", "2026-10-15", "S", 3.0, 0, "PDP - design proposal"],
+        ["6222", "2026-11-03", "B", 1.0, 0, "PDP remove back to basket button"],
+        ["6162", "2026-11-09", "S", 5.0, 0, "Dealer finder modal: desktop & mobile"],
+        ["6163", "2026-11-09", "S", 2.0, 0, "Dealer finder: find dealers near my current location"],
+        ["6165", "2026-11-09", "S", 2.0, 0, "Dealer finder: selected dealer state (store and share)"],
+        ["6161", "2026-11-09", "S", 1.0, 0, "Spike: OpenStreetMap setup: map library, tiles and geocoding"],
+        ["6160", "2026-11-09", "S", 1.0, 1, "Spike: Opening hours from Google: approach, cost and terms"],
+        ["6170", "2026-11-18", "S", 2.0, 0, "Dealer finder: search by city or postcode on Geoapify (map tiles and geocoding)"],
+        ["6167", "2026-11-18", "S", 2.0, 0, "PDP: dealer button / selected dealer at add to basket"],
+        ["6288", "2026-11-24", "ST", 0, 0, "Replace Geoapify by Mapbox"],
+        ["6171", "2026-11-30", "S", 2.0, 1, "Dealer finder: removal of the old implementation"],
+        ["6282", "2026-11-30", "B", 3.0, 0, "SB - Hide Country not working"],
+        ["6236", "2026-11-30", "S", 2.0, 1, "Node.js - 26"],
+        ["6298", "2026-11-30", "S", 3.0, 0, "Maintenance ticket - every sprint. - frontend"],
+        ["6287", "2026-11-30", "ST", 0, 0, "RT: Node.js - 26"],
+        ["6324", "2026-11-30", "ST", 0, 0, "RT: Maintenance ticket - every sprint. - frontend"],
+        ["6286", "2026-11-30", "ST", 0, 0, "RT: Node.js - 26"],
+        ["6323", "2026-11-30", "ST", 0, 0, "RT: Maintenance ticket - every sprint. - frontend"]
+        ];
+
+        const DATA_AS_OF = '2026-12-08';
+        const JIRA = 'https://pon-bike.atlassian.net/browse/MIXB2C-';
+        const MANUAL_BACKEND = ['5781', '5800'];
+        const NOTES = {
+            '5403': ['magento', 'Magento admin config', 'Configured Magento storefront security settings with new Google ReCaptcha V2 invisible keys for Focus and Kalkhoff storeviews. Scoped strictly to login/registration.'],
+            '5507': ['graphql', 'GraphQL schema extension', 'Extended the Magento GraphQL cart query to expose product delivery estimates (`delivery_time`) to checkout. Resolved translation path discrepancies.'],
+            '5404': ['nuxt', 'Nuxt server endpoint', 'Created a Nuxt server API endpoint to proxy GraphQL mutations to Magento with ReCaptcha token verification. Restricted verification to high-risk mutations.'],
+            '5521': ['magento', 'Magento admin config', 'Exposed base "from" price for configurable products with country-specific currency formatting. Resolved OpenGraph/Structured data errors on PDPs.'],
+            '5638': ['graphql', 'GraphQL schema extension', 'Extended endpoint to expose `extra_fee` for recycling. Integrated across all cart-related GraphQL queries to prevent data loss on cart updates.'],
+            '5631': ['sql', 'SQL / DB Manipulation', 'Executed SQL queries with `REGEXP_REPLACE` on `cms_page` table to remove Spotify iframes. Used Storyblok API to scan for remaining references.'],
+            '5520': ['data', 'Template logic (.phtml)', 'Cleaned templates, removing conflicting inline HTML microdata. Mapped Magento attributes into structured JSON-LD (Product & Organization).'],
+            '5697': ['magento', 'Magento attribute / data mapping', 'Created global attribute (`ipmc_comm_avg_bike_weight`) using DI Import Mapping. Established combination formula and assigned to attribute set.'],
+            '5781': ['nuxt', 'Nuxt server endpoint', 'Developed `personioService` to fetch/parse external Personio XML job feed. Implemented filtering logic to correctly categorize jobs by brand.'],
+            '5800': ['nuxt', 'Nuxt server endpoint', 'Handled backend proxy caching and rate-limiting for the new features slider, reducing direct load on Magento and improving front-end performance.']
+        };
+
+        const tickets = TICKETS.map(([n, date, type, sp, backend, summary]) => ({
+            n, date, type, sp, summary,
+            backend: backend === 1 || MANUAL_BACKEND.includes(n),
+            month: date.slice(0, 7),
+            quarter: `Q${Math.floor((+date.slice(5, 7) - 1) / 3) + 1} ${date.slice(0, 4)}`
+        }));
+        const work = tickets.filter(t => t.type !== 'ST');
+        const subtasks = tickets.filter(t => t.type === 'ST');
+        const QUARTERS = ['Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026'];
+        const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const TYPE_LABEL = { S: 'Story', B: 'Bug', T: 'Task', ST: 'Sub-task' };
+
+        function stats(list, weeks) {
+            const count = list.length;
+            const sp = list.reduce((a, t) => a + t.sp, 0);
+            const complex = list.filter(t => t.sp >= 3).length;
+            return {
+                count, sp, weeks,
+                avg: count ? sp / count : 0,
+                complexPct: count ? Math.round(100 * complex / count) : 0,
+                backend: list.filter(t => t.backend).length,
+                bugs: list.filter(t => t.type === 'B').length,
+                spPerWeek: weeks ? sp / weeks : 0
+            };
+        }
+        const byQuarter = q => work.filter(t => t.quarter === q);
+        const fmt = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toString();
+        const pct = (a, b) => b ? Math.round(100 * (a - b) / b) : 0;
+        const q4Weeks = (new Date(DATA_AS_OF) - new Date('2026-10-01')) / 864e5 / 7 + 1 / 7;
+        const ticketLink = n => `<a href="${JIRA}${n}" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline whitespace-nowrap">MIXB2C-${n}</a>`;
+        const legend = { legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }, tooltip: { mode: 'index', intersect: false } };
+
         window.addEventListener('DOMContentLoaded', () => {
-            
-            // Chart 1: Complexity Shift (Bar/Line combination)
-            const ctxComplexity = document.getElementById('complexityChart').getContext('2d');
-            new Chart(ctxComplexity, {
+            const set = (id, v) => { document.getElementById(id).textContent = v; };
+
+            // ---- Total view ----
+            const y2026 = work.filter(t => t.date.startsWith('2026'));
+            const tot = stats(y2026);
+            const base = stats(byQuarter('Q4 2025'));
+            const since = stats(work.filter(t => t.date >= '2026-04-01'));
+            set('tot-sp', fmt(tot.sp, 0));
+            set('tot-tickets', tot.count);
+            set('tot-backend', tot.backend);
+            set('kr-backend', tot.backend);
+            set('tot-avg', fmt(since.avg, 2));
+            set('kr-avg', fmt(since.avg, 2));
+            set('tot-avg-delta', `+${pct(since.avg, base.avg)}% vs Q4 '25`);
+            set('kpi-progress-label', `Exceeded: ${tot.backend}/7 mixed-stack tickets`);
+            set('vel-complex', `${Math.min(...['Q2 2026', 'Q3 2026', 'Q4 2026'].map(q => stats(byQuarter(q)).complexPct))}–${Math.max(...['Q2 2026', 'Q3 2026', 'Q4 2026'].map(q => stats(byQuarter(q)).complexPct))}%`);
+
+            const months2026 = MONTH_NAMES.map((_, i) => `2026-${String(i + 1).padStart(2, '0')}`);
+            new Chart(document.getElementById('totalMonthlyChart'), {
                 type: 'bar',
                 data: {
-                    labels: ['Q4 2025', 'Q1 2026', 'Q2 2026'],
+                    labels: MONTH_NAMES,
                     datasets: [
-                        {
-                            label: 'Avg SP / Ticket',
-                            data: [1.54, 1.49, 2.48],
-                            backgroundColor: '#14b8a6', // brand-500
-                            borderRadius: 4,
-                            order: 2
-                        },
-                        {
-                            label: '% Complex (>= 3 SP)',
-                            data: [19, 14, 33],
-                            type: 'line',
-                            borderColor: '#6366f1', // indigo
-                            backgroundColor: '#6366f1',
-                            borderWidth: 2,
-                            pointBackgroundColor: '#fff',
-                            pointBorderWidth: 2,
-                            pointRadius: 4,
-                            yAxisID: 'y1',
-                            order: 1
-                        }
+                        { label: 'Story Points', data: months2026.map(m => work.filter(t => t.month === m).reduce((a, t) => a + t.sp, 0)), backgroundColor: '#0ea5e9', borderRadius: 4, order: 2 },
+                        { label: 'Tickets', data: months2026.map(m => work.filter(t => t.month === m).length), backgroundColor: '#cbd5e1', borderRadius: 4, order: 3 },
+                        { label: 'Mixed-stack tickets', data: months2026.map(m => work.filter(t => t.month === m && t.backend).length), type: 'line', borderColor: '#8b5cf6', backgroundColor: '#8b5cf6', pointBackgroundColor: '#fff', pointBorderWidth: 2, pointRadius: 4, order: 1 }
                     ]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            title: { display: true, text: 'Avg Story Points' },
-                            grid: { color: '#f1f5f9' }
-                        },
-                        y1: {
-                            beginAtZero: true,
-                            position: 'right',
-                            title: { display: true, text: 'Complexity %' },
-                            grid: { drawOnChartArea: false }
-                        }
-                    },
-                    plugins: {
-                        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }
-                    }
-                }
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } } }, plugins: legend }
             });
 
-            // Chart 2: Output Comparison (Total Tickets vs Total SP)
-            const ctxVelocity = document.getElementById('velocityChart').getContext('2d');
-            new Chart(ctxVelocity, {
+            // ---- Q3 -> Q4 ----
+            const q3 = stats(byQuarter('Q3 2026'), 13);
+            const q4 = stats(byQuarter('Q4 2026'), q4Weeks);
+            set('q4-weeks', fmt(q4Weeks, 1));
+            const card = (label, a, b, d = 0, higherIsBetter = true) => {
+                const delta = pct(b, a);
+                const good = higherIsBetter ? delta >= 0 : delta <= 0;
+                return `<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">${label}</p>
+                    <div class="flex items-baseline gap-2"><span class="text-slate-400 text-lg">${fmt(a, d)}</span><span class="text-slate-300">→</span><span class="text-2xl font-bold text-slate-800">${fmt(b, d)}</span></div>
+                    <p class="text-xs font-semibold mt-1 ${good ? 'text-emerald-600' : 'text-rose-600'}">${delta >= 0 ? '+' : ''}${delta}%</p>
+                </div>`;
+            };
+            document.getElementById('q3q4-cards').innerHTML = [
+                card('Story points', q3.sp, q4.sp),
+                card('Tickets', q3.count, q4.count),
+                card('SP per week', q3.spPerWeek, q4.spPerWeek, 1),
+                card('Mixed-stack tickets', q3.backend, q4.backend),
+                card('Bugs', q3.bugs, q4.bugs, 0, false)
+            ].join('');
+
+            const months = ['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'];
+            new Chart(document.getElementById('q3q4MonthlyChart'), {
                 type: 'bar',
                 data: {
-                    labels: ['Q4 2025', 'Q1 2026', 'Q2 2026'],
+                    labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec*'],
                     datasets: [
-                        {
-                            label: 'Total Tickets Solved',
-                            data: [26, 35, 24],
-                            backgroundColor: '#cbd5e1', // slate-300
-                            borderRadius: 4
-                        },
-                        {
-                            label: 'Total Story Points',
-                            data: [40, 52, 57],
-                            backgroundColor: '#0ea5e9', // sky-500
-                            borderRadius: 4
-                        }
+                        { label: 'Story Points', data: months.map(m => work.filter(t => t.month === m).reduce((a, t) => a + t.sp, 0)), backgroundColor: months.map(m => m < '2026-10' ? '#94a3b8' : '#14b8a6'), borderRadius: 4 },
+                        { label: 'Tickets', data: months.map(m => work.filter(t => t.month === m).length), backgroundColor: '#e2e8f0', borderRadius: 4 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } } }, plugins: legend }
+            });
+
+            const sizes = [1, 2, 3, 5, 8];
+            const sizeCount = (q, s) => byQuarter(q).filter(t => (s === 8 ? t.sp >= 8 : t.sp === s)).length;
+            new Chart(document.getElementById('q3q4MixChart'), {
+                type: 'bar',
+                data: {
+                    labels: sizes.map(s => s === 8 ? '8+ SP' : `${s} SP`),
+                    datasets: [
+                        { label: 'Q3 2026', data: sizes.map(s => sizeCount('Q3 2026', s)), backgroundColor: '#94a3b8', borderRadius: 4 },
+                        { label: 'Q4 2026 (to date)', data: sizes.map(s => sizeCount('Q4 2026', s)), backgroundColor: '#14b8a6', borderRadius: 4 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } } }, plugins: legend }
+            });
+
+            const row = t => `<tr class="hover:bg-slate-50">
+                <td class="p-3 align-top">${ticketLink(t.n)}</td>
+                <td class="p-3 text-slate-600">${t.summary}${t.backend ? ' <span class="badge badge-data">Backend</span>' : ''}</td>
+                <td class="p-3 text-slate-400 text-xs whitespace-nowrap">${TYPE_LABEL[t.type]}</td>
+                <td class="p-3 font-semibold text-slate-700 whitespace-nowrap">${t.sp ? `${t.sp} SP` : '<span class="text-slate-300" title="No story points in Jira">–</span>'}</td>
+            </tr>`;
+            document.getElementById('q3-list').innerHTML = byQuarter('Q3 2026').map(row).join('');
+            document.getElementById('q4-list').innerHTML = byQuarter('Q4 2026').map(row).join('');
+
+            // ---- Velocity & complexity ----
+            const qs = QUARTERS.map(q => stats(byQuarter(q)));
+            const qLabels = QUARTERS.map(q => q === 'Q4 2026' ? 'Q4 2026*' : q);
+            new Chart(document.getElementById('complexityChart'), {
+                type: 'bar',
+                data: {
+                    labels: qLabels,
+                    datasets: [
+                        { label: 'Avg SP / Ticket', data: qs.map(q => +fmt(q.avg, 2)), backgroundColor: '#14b8a6', borderRadius: 4, order: 2 },
+                        { label: '% Complex (>= 3 SP)', data: qs.map(q => q.complexPct), type: 'line', borderColor: '#6366f1', backgroundColor: '#6366f1', borderWidth: 2, pointBackgroundColor: '#fff', pointBorderWidth: 2, pointRadius: 4, yAxisID: 'y1', order: 1 }
                     ]
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
+                    responsive: true, maintainAspectRatio: false,
                     scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: '#f1f5f9' }
-                        }
+                        y: { beginAtZero: true, title: { display: true, text: 'Avg Story Points' }, grid: { color: '#f1f5f9' } },
+                        y1: { beginAtZero: true, position: 'right', title: { display: true, text: 'Complexity %' }, grid: { drawOnChartArea: false } }
                     },
-                    plugins: {
-                        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
-                        tooltip: { mode: 'index', intersect: false }
-                    }
+                    plugins: { legend: legend.legend }
                 }
             });
+            new Chart(document.getElementById('velocityChart'), {
+                type: 'bar',
+                data: {
+                    labels: qLabels,
+                    datasets: [
+                        { label: 'Total Tickets Solved', data: qs.map(q => q.count), backgroundColor: '#cbd5e1', borderRadius: 4 },
+                        { label: 'Total Story Points', data: qs.map(q => q.sp), backgroundColor: '#0ea5e9', borderRadius: 4 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } } }, plugins: legend }
+            });
+
+            // ---- Backend tickets ----
+            const backend = y2026.filter(t => t.backend);
+            set('backend-count', `${backend.length} tickets in 2026`);
+            document.getElementById('backend-list').innerHTML = backend.map(t => {
+                const [cls, kind, note] = NOTES[t.n] || ['data', 'Backend / full-stack', t.summary];
+                return `<tr class="hover:bg-slate-50 transition-colors">
+                    <td class="p-4 align-top">${ticketLink(t.n)}</td>
+                    <td class="p-4 align-top"><span class="badge badge-${cls}">${kind}</span></td>
+                    <td class="p-4 text-slate-600">${NOTES[t.n] ? `<span class="font-medium text-slate-700">${t.summary}.</span> ${note}` : note}</td>
+                    <td class="p-4 text-slate-500 whitespace-nowrap">${MONTH_NAMES[+t.month.slice(5) - 1]} · ${t.quarter.slice(0, 2)}</td>
+                </tr>`;
+            }).join('');
+            lucide.createIcons();
         });
     </script>
 </body>
