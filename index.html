@@ -84,7 +84,7 @@
                 <div class="mt-2 bg-brand-500 h-1.5 w-full rounded-full overflow-hidden">
                     <div class="bg-brand-600 h-full w-full"></div>
                 </div>
-                <p class="text-xs text-right mt-1 font-semibold text-brand-600" id="kpi-progress-label">Exceeded</p>
+                <p class="text-xs text-right mt-1 font-semibold text-brand-600" id="kpi-progress-label">Resolved backend contributions</p>
             </div>
         </div>
     </header>
@@ -151,71 +151,88 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                     <div class="flex items-center justify-between">
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">KR 1 · Front-end velocity</p>
-                        <span class="badge bg-emerald-50 text-emerald-700" id="g-kr1-badge">–</span>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">KR 1 · Front-end point throughput</p>
+                        <span class="badge bg-brand-50 text-brand-900" id="g-kr1-badge">–</span>
                     </div>
-                    <p class="text-sm text-slate-500 mt-3">Avg SP per front-end story</p>
+                    <p class="text-sm text-slate-600 mt-3">Frontend Story SP / calendar week · 2025 → 2026 YTD</p>
                     <div class="flex items-baseline gap-2 mt-1"><span class="text-xl text-slate-400" id="g-fe-a">–</span><span class="text-slate-300">→</span><span class="text-3xl font-bold text-slate-800" id="g-fe-b">–</span></div>
-                    <p class="text-xs text-slate-500 mt-2">Front-end stories = Jira stories without the Backend label.</p>
+                    <p class="text-xs text-slate-600 mt-2">Jira Stories with the Frontend label, including dual Frontend/Backend labels. Bugs, tasks and sub-tasks excluded.</p>
+                    <p class="text-xs text-slate-600 mt-2">Recorded point throughput only, not cycle time or hours-adjusted performance. No Jan–Sep 2025 tickets match this snapshot; these rates cannot establish year-on-year velocity growth.</p>
                 </div>
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                     <div class="flex items-center justify-between">
                         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Complexity</p>
                         <span class="badge bg-emerald-50 text-emerald-700" id="g-cx-badge">–</span>
                     </div>
-                    <p class="text-sm text-slate-500 mt-3">Share of tickets ≥ 3 SP</p>
+                    <p class="text-sm text-slate-600 mt-3">Share of estimated tickets ≥ 3 SP (all work)</p>
                     <div class="flex items-baseline gap-2 mt-1"><span class="text-xl text-slate-400" id="g-cx-a">–</span><span class="text-slate-300">→</span><span class="text-3xl font-bold text-slate-800" id="g-cx-b">–</span></div>
-                    <p class="text-xs text-slate-500 mt-2">1-SP tickets: <span id="g-one-a">–</span> → <span id="g-one-b">–</span> · bugs: <span id="g-bug-a">–</span> → <span id="g-bug-b">–</span> of all tickets.</p>
+                    <p class="text-xs text-slate-500 mt-2">1-SP share (estimated tickets): <span id="g-one-a">–</span> → <span id="g-one-b">–</span> · bug share (all tickets): <span id="g-bug-a">–</span> → <span id="g-bug-b">–</span>.</p>
+                    <p class="text-xs text-slate-600 mt-2" id="g-estimated"></p>
+                    <p class="text-xs text-slate-600 mt-2">Ticket size is estimated complexity, not velocity.</p>
                 </div>
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                     <div class="flex items-center justify-between">
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">KR 2 · Mixed-stack</p>
-                        <span class="badge bg-emerald-50 text-emerald-700">Goal 7+ reached</span>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">KR 2 · Mixed-stack independence</p>
+                        <span class="badge bg-amber-50 text-amber-800">Unverified</span>
                     </div>
-                    <p class="text-sm text-slate-500 mt-3">Backend / mixed-stack tickets resolved in 2026</p>
-                    <div class="flex items-baseline gap-2 mt-1"><span class="text-3xl font-bold text-slate-800" id="g-bk">–</span><span class="text-slate-400">/ 7</span></div>
-                    <div class="mt-3 h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-brand-500 rounded-full" style="width:100%"></div></div>
+                    <p class="text-sm text-slate-600 mt-3">Resolved backend contributions to review in 2026</p>
+                    <div class="flex items-baseline gap-2 mt-1"><span class="text-3xl font-bold text-slate-800" id="g-bk">–</span><span class="text-slate-500">contributions</span></div>
+                    <p class="text-xs text-slate-600 mt-3">Goal: 7+ independently resolved mixed-stack tickets by EOY. Labels and assignment do not prove mixed-stack scope or level of senior assistance; target achievement is not established.</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-6">
                 <div class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                    <h3 class="font-bold text-slate-800">Before vs. after</h3>
-                    <p class="text-xs text-slate-500 mt-1"><strong>Before:</strong> Q4 2025 + Q1 2026 (Oct 1 – Mar 31). <strong>After:</strong> Q2 – Q4 2026 (Apr 1 – Dec 8). Resolved stories, bugs and tasks; sub-tasks excluded.</p>
-                    <table class="w-full text-sm mt-4">
-                        <thead><tr class="text-xs uppercase text-slate-400 border-b border-slate-200"><th class="text-left py-2 font-semibold">Metric</th><th class="text-right py-2 font-semibold">Before</th><th class="text-right py-2 font-semibold">After</th><th class="text-right py-2 font-semibold">Change</th></tr></thead>
+                    <h3 class="font-bold text-slate-800">2025 vs. 2026 year to date</h3>
+                    <p class="text-xs text-slate-600 mt-1"><strong>2025:</strong> Jan 1 – Dec 31 (365 days / 52.14 calendar weeks). <strong>2026 YTD:</strong> Jan 1 – Dec 8 (342 days / 48.86 weeks). Non-overlapping windows; 2026 and Q4 are incomplete.</p>
+                    <p class="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3"><strong>Coverage limit:</strong> a full-year 2025 Jira refresh returned no matching tickets before October. This is a current-assignee snapshot, not a complete work-history baseline. Rates account for elapsed calendar time only; they do not make incomplete coverage or unequal availability comparable.</p>
+                    <div class="flex flex-wrap gap-3 mt-3 text-xs">
+                        <a id="g-src-fe-before" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">2025 frontend Story sources ↗</a>
+                        <a id="g-src-fe-after" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">2026 YTD frontend Story sources ↗</a>
+                    </div>
+                    <div class="overflow-x-auto"><table class="w-full text-sm mt-4">
+                        <caption class="text-left text-xs text-slate-500 pb-2">Frontend-only rows are marked. “All work” includes Stories, bugs and tasks, excluding sub-tasks.</caption>
+                        <thead><tr class="text-xs uppercase text-slate-500 border-b border-slate-200"><th class="text-left py-2 font-semibold">Metric</th><th class="text-right py-2 font-semibold">2025</th><th class="text-right py-2 font-semibold">2026 YTD</th></tr></thead>
                         <tbody class="divide-y divide-slate-100" id="g-compare"></tbody>
-                    </table>
-                    <p class="text-xs text-slate-500 mt-4">Per-ticket metrics don't depend on hours worked. The "after" period includes August parental leave and 24h/week Sep – Nov, yet total story points still went up.</p>
+                    </table></div>
+                    <p class="text-xs text-slate-600 mt-4">No hours normalization. August: parental leave. Sep–Nov: 24h/week vs 40h baseline; from Dec 1: 32h/week. Calendar-week output does not adjust for these changes. Resolution dates do not necessarily show when work was done; lower raw output does not imply lower performance.</p>
                 </div>
-                <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <div class="lg:col-span-2 self-start bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                     <h3 class="font-bold text-slate-800">Ticket size mix</h3>
-                    <p class="text-xs text-slate-500 mt-1">Share of tickets per story-point size</p>
-                    <div class="h-64 mt-3"><canvas id="glanceMixChart"></canvas></div>
+                    <p class="text-xs text-slate-600 mt-1">All-work estimated ticket size mix (not velocity). Missing estimates excluded, not counted as 0 SP.</p>
+                    <p class="text-xs text-slate-500 mt-2" id="g-mix-denominator"></p>
+                    <div class="relative h-64 mt-3"><canvas id="glanceMixChart" class="max-w-full"></canvas></div>
                 </div>
             </div>
 
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
                 <div class="flex justify-between items-start flex-wrap gap-2">
                     <div>
-                        <h3 class="font-bold text-slate-800">Resolved backend / mixed-stack tickets (2026)</h3>
-                        <p class="text-xs text-slate-500 mt-1">Jira "Backend" label, plus MIXB2C-5781 (Personio feed) and MIXB2C-5800 (Category redesign) tagged manually. Click a ticket to open it in Jira.</p>
+                        <h3 class="font-bold text-slate-800">Resolved backend contributions (2026)</h3>
+                        <p class="text-xs text-slate-600 mt-1">15 Jira "Backend"-labelled tickets plus MIXB2C-5781 (Personio XML integration). Mixed-stack scope and independence need individual confirmation.</p>
                     </div>
                     <button onclick="switchTab('backend')" class="text-xs font-semibold text-brand-600 hover:underline">Details →</button>
                 </div>
-                <div class="flex flex-wrap gap-2 mt-4" id="g-backend"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4" id="g-showcase"></div>
+                <p class="text-xs text-slate-500 mt-3">Closed status, dates and scope checked against Jira on 8 Dec 2026. Cards summarize ticket requirements, not code verification or proof of independent delivery.</p>
+                <details class="mt-4"><summary class="cursor-pointer text-sm font-semibold text-slate-700">All 16 contribution source tickets</summary><div class="flex flex-wrap gap-2 mt-3" id="g-backend"></div></details>
             </div>
 
-            <div class="bg-slate-100 rounded-xl border border-slate-200 p-5 text-sm">
-                <h3 class="font-bold text-slate-700 mb-2 flex items-center gap-2"><i data-lucide="link" class="w-4 h-4"></i> Sources</h3>
+            <details class="bg-slate-100 rounded-xl border border-slate-200 p-5 text-sm">
+                <summary class="cursor-pointer font-bold text-slate-700">Sources, methodology &amp; evidence limits</summary>
+                <p class="text-xs text-slate-600 mt-3 mb-3">A full-2025 search, Frontend Story labels and missing Story Points were checked read-only in Jira on 8 Dec 2026. Snapshot scope is resolved MIXB2C tickets still assigned to Marvin at extraction; later-reassigned work is excluded. The 2025 search returned 28 rows including 2 sub-tasks; all 26 eligible tickets fall in October–December. No earlier matching rows were found; this is not evidence that no earlier work occurred. Source links identify the exact snapshot cohorts; live fields can change. Jira and document links may require access.</p>
+                <p class="text-xs text-slate-600 mb-3">SP/week and tickets/week divide recorded output by inclusive calendar days / 7, not just months containing tickets. Average SP and ≥3 SP share divide by estimated ticket count only; missing estimates are excluded, genuine 0 SP estimates included. All 10 2025 and 55 2026 YTD frontend Stories have estimates. Frontend ≥3 SP share falls from 50% to 40%, even though average estimated size rises; these measures do not support a blanket increase-in-complexity claim. Estimated size is not sprint velocity; comparable sprint-velocity and cycle-time evidence is not available.</p>
+                <p class="text-xs text-slate-600 mb-3">MIXB2C-5800 (Category redesign - Testing) has a Frontend label and no description, so it is excluded from this backend review pool. Its old cache note is unsupported; cache requirements belong to <a class="text-blue-600 underline" href="https://pon-bike.atlassian.net/browse/MIXB2C-5848" target="_blank" rel="noopener noreferrer">MIXB2C-5848</a>. Personio is manually selected based on its XML/data integration requirements. The original selection of 17 and historical interpretations remain in the other tabs; use the reviewed definitions here for the KPI.</p>
+                <p class="text-xs text-slate-600 mb-3">No new evidence of AI usage, reduced senior support or independent completion is inferred from labels, assignment or closed status.</p>
                 <ul class="space-y-1 text-slate-600">
-                    <li>Jira: <a class="text-blue-600 hover:underline" target="_blank" id="g-src-jira" href="#">resolved MIXB2C tickets assigned to Marvin since Oct 2025</a> (pulled via the Jira API on <span id="g-asof">–</span>)</li>
-                    <li>Jira: <a class="text-blue-600 hover:underline" target="_blank" id="g-src-backend" href="#">2026 backend / mixed-stack tickets</a></li>
+                    <li>Jira: <a class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer" id="g-src-jira" href="#">all-work snapshot source tickets</a> (snapshot checked <span id="g-asof">–</span>)</li>
+                    <li>Jira: <a class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer" id="g-src-backend-before" href="#">2025 backend pool (1)</a> · <a class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer" id="g-src-backend" href="#">2026 YTD backend pool (16)</a></li>
+                    <li>Jira: <a class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer" id="g-src-all-before" href="#">2025 all-work cohort</a> · <a class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer" id="g-src-all-after" href="#">2026 YTD all-work cohort</a></li>
                     <li>Goals: <a class="text-blue-600 hover:underline" target="_blank" href="https://docs.google.com/spreadsheets/d/1PaGC3AnqkiG7-PxJ4WngqMBHYt4YUKjgYdOOcah_Cuw/edit?gid=0#gid=0">Personal &amp; Team Goals 2026 sheet</a></li>
                     <li>Sprint notes: <a class="text-blue-600 hover:underline" target="_blank" href="https://docs.google.com/document/d/1MTtKetFgghJFeLozr6csjvs1l9lT-8VY5K7TwZtFdYQ/edit?tab=t.fe8klqz3zql8">Sprint planning document</a></li>
                     <li>Full detail: the other tabs on this page</li>
                 </ul>
-            </div>
+            </details>
         </div>
 
         <!-- TAB: Overview -->
@@ -734,67 +751,113 @@
         const ticketLink = n => `<a href="${JIRA}${n}" target="_blank" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline whitespace-nowrap">MIXB2C-${n}</a>`;
         const legend = { legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }, tooltip: { mode: 'index', intersect: false } };
 
+        // Verified read-only on 8 Dec 2026; scoped to At a Glance so legacy views remain unchanged.
+        const FRONTEND_STORY_IDS = new Set('5177 5185 5270 5110 5248 5335 5247 5343 4731 5346 5378 5352 5371 5341 5408 5403 5428 5468 5511 5507 5523 5491 5585 5404 5519 5381 5610 5517 5522 5521 5638 5584 5631 5520 5645 5590 5728 5730 5731 5732 5733 5781 5773 5774 5765 5800 5849 5887 5886 6009 6071 6010 6113 6083 6082 5991 6162 6163 6165 6161 6170 6167 6171 6236 6298'.split(' '));
+        const MISSING_ESTIMATE_IDS = new Set('5348 5349 5460 5457 5461 5458 5472 5725 5808 5856 5915 6039 6288'.split(' '));
+        const GLANCE_SHOWCASE = [
+            { n: '5507', area: 'GraphQL → basket', scope: 'Extend the cart query with delivery-time data and display it in the basket.' },
+            { n: '5638', area: 'API → basket & checkout', scope: 'Expose recycling fee amount and text through GraphQL/API, then show both in the basket and checkout.' },
+            { n: '5781', area: 'External XML → careers', scope: 'Integrate the Personio XML jobs feed with a Storyblok careers element, selecting vacancies by brand.' },
+            { n: '5848', area: 'Content publish → cache', scope: 'Make saved/published Storyblok changes visible on the storefront through automatic cache invalidation.' }
+        ];
+        function glanceStats(list, weeks) {
+            const estimated = list.filter(t => t.sp !== null && !MISSING_ESTIMATE_IDS.has(t.n));
+            const sp = estimated.reduce((sum, t) => sum + t.sp, 0);
+            const complex = estimated.filter(t => t.sp >= 3).length;
+            return {
+                cohort: list, estimated, sp, weeks, complex,
+                avg: estimated.length ? sp / estimated.length : null,
+                complexPct: estimated.length ? 100 * complex / estimated.length : null,
+                spPerWeek: sp / weeks,
+                ticketsPerWeek: list.length / weeks,
+                backend: list.filter(t => t.backend && t.n !== '5800')
+            };
+        }
+        function glancePeriod(start, end) {
+            const cohort = work.filter(t => t.date >= start && t.date <= end);
+            const weeks = calendarWeeks(start, end);
+            return {
+                all: glanceStats(cohort, weeks),
+                frontend: glanceStats(cohort.filter(t => t.type === 'S' && FRONTEND_STORY_IDS.has(t.n)), weeks)
+            };
+        }
+        const glanceSource = list => 'https://pon-bike.atlassian.net/issues/?jql=' + encodeURIComponent(`key in (${list.map(t => `MIXB2C-${t.n}`).join(',')}) ORDER BY resolved ASC`);
+
         window.addEventListener('DOMContentLoaded', () => {
             const set = (id, v) => { document.getElementById(id).textContent = v; };
 
             // ---- At a Glance ----
-            const isBefore = t => t.date >= '2025-10-01' && t.date < '2026-04-01';
-            const isAfter = t => t.date >= '2026-04-01';
-            const before = work.filter(isBefore), after = work.filter(isAfter);
-            const feStory = t => t.type === 'S' && !t.backend;
-            const share = (l, f) => l.length ? 100 * l.filter(f).length / l.length : 0;
-            const sum = l => l.reduce((a, t) => a + t.sp, 0);
-            const avg = l => l.length ? sum(l) / l.length : 0;
-            const g = {
-                feA: avg(before.filter(feStory)), feB: avg(after.filter(feStory)),
-                avgA: avg(before), avgB: avg(after),
-                cxA: share(before, t => t.sp >= 3), cxB: share(after, t => t.sp >= 3),
-                oneA: share(before, t => t.sp === 1), oneB: share(after, t => t.sp === 1),
-                bugA: share(before, t => t.type === 'B'), bugB: share(after, t => t.type === 'B')
-            };
-            const p0 = v => `${Math.round(v)}%`;
-            set('g-fe-a', fmt(g.feA, 2)); set('g-fe-b', fmt(g.feB, 2));
-            set('g-kr1-badge', `+${pct(g.feB, g.feA)}%`);
-            set('g-cx-a', p0(g.cxA)); set('g-cx-b', p0(g.cxB));
-            set('g-cx-badge', `+${Math.round(g.cxB) - Math.round(g.cxA)} pts`);
-            set('g-one-a', p0(g.oneA)); set('g-one-b', p0(g.oneB));
-            set('g-bug-a', p0(g.bugA)); set('g-bug-b', p0(g.bugB));
+            const before = glancePeriod('2025-01-01', '2025-12-31');
+            const after = glancePeriod('2026-01-01', DATA_AS_OF);
+            const share = (list, predicate) => list.length ? 100 * list.filter(predicate).length / list.length : null;
+            const percent = value => value === null ? 'Not available' : `${value.toFixed(1)}%`;
+            const number = value => value === null ? 'Not available' : value.toFixed(2);
+            const pointsDelta = (a, b) => `${b >= a ? '+' : ''}${(b - a).toFixed(1)} pp`;
+            set('g-fe-a', number(before.frontend.spPerWeek)); set('g-fe-b', number(after.frontend.spPerWeek));
+            set('g-kr1-badge', 'Snapshot only');
+            set('g-cx-a', percent(before.all.complexPct)); set('g-cx-b', percent(after.all.complexPct));
+            set('g-cx-badge', pointsDelta(before.all.complexPct, after.all.complexPct));
+            set('g-one-a', percent(share(before.all.estimated, t => t.sp === 1)));
+            set('g-one-b', percent(share(after.all.estimated, t => t.sp === 1)));
+            set('g-bug-a', percent(share(before.all.cohort, t => t.type === 'B')));
+            set('g-bug-b', percent(share(after.all.cohort, t => t.type === 'B')));
+            set('g-estimated', `≥3 SP: ${before.all.complex}/${before.all.estimated.length} estimated tickets (2025) → ${after.all.complex}/${after.all.estimated.length} (2026 YTD).`);
+            set('g-mix-denominator', `2025: ${before.all.estimated.length}/${before.all.cohort.length} tickets estimated. 2026 YTD: ${after.all.estimated.length}/${after.all.cohort.length}.`);
             set('g-asof', new Date(DATA_AS_OF).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
 
-            const cmpRow = (label, a, b, f, delta) => `<tr><td class="py-2 text-slate-700">${label}</td><td class="py-2 text-right text-slate-500">${f(a)}</td><td class="py-2 text-right font-semibold text-slate-800">${f(b)}</td><td class="py-2 text-right text-xs font-semibold ${delta.startsWith('-') ? 'text-slate-500' : 'text-emerald-600'}">${delta}</td></tr>`;
-            const rel = (a, b) => `${b >= a ? '+' : ''}${pct(b, a)}%`;
-            const ptsD = (a, b) => `${b >= a ? '+' : ''}${Math.round(b) - Math.round(a)} pts`;
+            const cmpRow = (label, a, b, format, delta = '') => `<tr><th scope="row" class="py-2 pr-3 text-left font-normal text-slate-700">${label}</th><td class="py-2 px-2 text-right text-slate-600">${format(a)}</td><td class="py-2 pl-2 text-right font-semibold text-slate-800">${format(b)}${delta ? `<span class="block text-xs font-normal text-slate-500">${delta} recorded</span>` : ''}</td></tr>`;
+            const count = value => value.toString();
+            const pair = value => `${value.cohort.length} / ${value.sp} SP`;
+            const size = value => `${number(value.avg)}<span class="block text-xs font-normal text-slate-500">${value.sp} SP / ${value.estimated.length} estimated</span>`;
             document.getElementById('g-compare').innerHTML = [
-                cmpRow('Avg SP per front-end story', g.feA, g.feB, v => fmt(v, 2), rel(g.feA, g.feB)),
-                cmpRow('Avg SP per ticket (all)', g.avgA, g.avgB, v => fmt(v, 2), rel(g.avgA, g.avgB)),
-                cmpRow('Complex tickets (≥ 3 SP)', g.cxA, g.cxB, p0, ptsD(g.cxA, g.cxB)),
-                cmpRow('Small tickets (1 SP)', g.oneA, g.oneB, p0, ptsD(g.oneA, g.oneB)),
-                cmpRow('Bugs share', g.bugA, g.bugB, p0, ptsD(g.bugA, g.bugB)),
-                cmpRow('Largest ticket', Math.max(...before.map(t => t.sp)), Math.max(...after.map(t => t.sp)), v => `${v} SP`, ''),
-                cmpRow('Tickets / story points', [before.length, sum(before)], [after.length, sum(after)], v => `${v[0]} / ${v[1]} SP`, ''),
-                cmpRow('Backend / mixed-stack tickets', before.filter(t => t.backend).length, after.filter(t => t.backend).length, v => v, '')
+                cmpRow('All work: tickets / estimated SP', before.all, after.all, pair),
+                cmpRow('All work: SP / calendar week', before.all.spPerWeek, after.all.spPerWeek, number),
+                cmpRow('All work: tickets / calendar week', before.all.ticketsPerWeek, after.all.ticketsPerWeek, number),
+                cmpRow('Frontend Stories / estimated SP', before.frontend, after.frontend, pair),
+                cmpRow('Frontend Story SP / calendar week', before.frontend.spPerWeek, after.frontend.spPerWeek, number),
+                cmpRow('Frontend Stories / calendar week', before.frontend.ticketsPerWeek, after.frontend.ticketsPerWeek, number),
+                cmpRow('Frontend: average SP / estimated Story', before.frontend, after.frontend, size),
+                cmpRow('Frontend: ≥3 SP share (estimated Stories)', before.frontend.complexPct, after.frontend.complexPct, percent, pointsDelta(before.frontend.complexPct, after.frontend.complexPct)),
+                cmpRow('All work: average SP / estimated ticket', before.all, after.all, size),
+                cmpRow('All work: ≥3 SP share (estimated tickets)', before.all.complexPct, after.all.complexPct, percent, pointsDelta(before.all.complexPct, after.all.complexPct)),
+                cmpRow('All work: largest estimate', Math.max(...before.all.estimated.map(t => t.sp)), Math.max(...after.all.estimated.map(t => t.sp)), v => `${v} SP`),
+                cmpRow('Backend contribution pool (not independence)', before.all.backend.length, after.all.backend.length, count)
             ].join('');
 
-            const mixSizes = [1, 2, 3, 5, 8];
+            const mixSizes = [0, 1, 2, 3, 5, 8];
             const mixShare = (l, sz) => Math.round(share(l, t => sz === 8 ? t.sp >= 8 : t.sp === sz));
             new Chart(document.getElementById('glanceMixChart'), {
                 type: 'bar',
                 data: {
                     labels: mixSizes.map(sz => sz === 8 ? '8+ SP' : `${sz} SP`),
                     datasets: [
-                        { label: "Q4 '25 + Q1 '26", data: mixSizes.map(sz => mixShare(before, sz)), backgroundColor: '#cbd5e1', borderRadius: 4 },
-                        { label: "Q2 – Q4 '26", data: mixSizes.map(sz => mixShare(after, sz)), backgroundColor: '#14b8a6', borderRadius: 4 }
+                        { label: `2025 (${before.all.estimated.length} estimated)`, data: mixSizes.map(sz => mixShare(before.all.estimated, sz)), backgroundColor: '#cbd5e1', borderRadius: 4 },
+                        { label: `2026 YTD (${after.all.estimated.length} estimated)`, data: mixSizes.map(sz => mixShare(after.all.estimated, sz)), backgroundColor: '#14b8a6', borderRadius: 4 }
                     ]
                 },
                 options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => `${v}%` }, grid: { color: '#f1f5f9' } } }, plugins: { legend: legend.legend, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.raw}%` } } } }
             });
 
-            const bk2026 = work.filter(t => t.date.startsWith('2026') && t.backend);
+            const bk2026 = after.all.backend;
             set('g-bk', bk2026.length);
-            document.getElementById('g-backend').innerHTML = bk2026.map(t => `<a href="${JIRA}${t.n}" target="_blank" title="${t.summary} · ${t.sp} SP · resolved ${t.date}" class="group inline-flex items-center gap-2 bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-100 rounded-lg px-3 py-2 text-xs"><span class="font-semibold text-blue-600 group-hover:underline">MIXB2C-${t.n}</span><span class="text-slate-600 max-w-[14rem] truncate">${t.summary}</span><span class="text-slate-400">${MONTH_NAMES[+t.month.slice(5) - 1]}</span></a>`).join('');
-            const jql = q => 'https://pon-bike.atlassian.net/issues/?jql=' + encodeURIComponent(q);
-            document.getElementById('g-src-jira').href = jql('project = MIXB2C AND assignee = "Marvin Bangemann" AND resolved >= "2025-10-01" ORDER BY resolved ASC');
-            document.getElementById('g-src-backend').href = jql(`project = MIXB2C AND key in (${bk2026.map(t => 'MIXB2C-' + t.n).join(', ')}) ORDER BY resolved ASC`);
+            document.getElementById('g-showcase').innerHTML = GLANCE_SHOWCASE.map(({n, area, scope}) => {
+                const ticket = bk2026.find(t => t.n === n);
+                return `<article class="bg-slate-50 rounded-lg border border-slate-200 p-4">
+                    <p class="text-xs font-semibold text-brand-600">${area}</p>
+                    <h4 class="text-sm font-bold text-slate-800 mt-2">${ticket.summary}</h4>
+                    <p class="text-sm text-slate-600 mt-2">${scope}</p>
+                    <a href="${JIRA}${n}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-blue-600 underline mt-3">MIXB2C-${n} ↗</a>
+                    <p class="text-xs text-slate-500 mt-1">Closed · ${ticket.date} · ${ticket.sp} SP</p>
+                </article>`;
+            }).join('');
+            document.getElementById('g-backend').innerHTML = bk2026.map(t => `<a href="${JIRA}${t.n}" target="_blank" rel="noopener noreferrer" title="${t.summary} · ${t.sp} SP · resolved ${t.date}" class="group inline-flex max-w-full items-center gap-2 bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-100 rounded-lg px-3 py-2 text-xs"><span class="shrink-0 font-semibold text-blue-600 group-hover:underline">MIXB2C-${t.n}</span><span class="text-slate-600 max-w-[14rem] truncate">${t.summary}</span><span class="text-slate-400">${MONTH_NAMES[+t.month.slice(5) - 1]}</span></a>`).join('');
+            document.getElementById('g-src-jira').href = glanceSource([...before.all.cohort, ...after.all.cohort]);
+            document.getElementById('g-src-backend-before').href = glanceSource(before.all.backend);
+            document.getElementById('g-src-backend').href = glanceSource(bk2026);
+            document.getElementById('g-src-fe-before').href = glanceSource(before.frontend.cohort);
+            document.getElementById('g-src-fe-after').href = glanceSource(after.frontend.cohort);
+            document.getElementById('g-src-all-before').href = glanceSource(before.all.cohort);
+            document.getElementById('g-src-all-after').href = glanceSource(after.all.cohort);
 
             // ---- Total view ----
             const y2026 = work.filter(t => t.date.startsWith('2026'));
@@ -808,7 +871,7 @@
             set('tot-avg', fmt(since.avg, 2));
             set('kr-avg', fmt(since.avg, 2));
             set('tot-avg-delta', `+${pct(since.avg, base.avg)}% vs Q4 '25`);
-            set('kpi-progress-label', `Exceeded: ${tot.backend}/7 mixed-stack tickets`);
+            set('kpi-progress-label', `${bk2026.length} backend contributions resolved in 2026 (goal 7+)`);
             set('vel-complex', `${Math.min(...['Q2 2026', 'Q3 2026', 'Q4 2026'].map(q => stats(byQuarter(q)).complexPct))}–${Math.max(...['Q2 2026', 'Q3 2026', 'Q4 2026'].map(q => stats(byQuarter(q)).complexPct))}%`);
 
             const months2026 = MONTH_NAMES.map((_, i) => `2026-${String(i + 1).padStart(2, '0')}`);
